@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-label="Dream Field Agri Solution">
+  <style>
+    .wm{font-family:Georgia,'Times New Roman',serif;font-weight:700;fill:#1f6b34}
+    .sub{font-family:Georgia,serif;font-weight:700;letter-spacing:6px;fill:#23713a}
+  </style>
+  <!-- broken orange ring -->
+  <circle cx="100" cy="100" r="74" fill="none" stroke="#E5811E" stroke-width="13"
+          stroke-linecap="round" stroke-dasharray="360 105" transform="rotate(-58 100 100)"/>
+  <!-- small orange burst -->
+  <g stroke="#E5811E" stroke-width="5" stroke-linecap="round">
+    <line x1="150" y1="44" x2="163" y2="31"/>
+    <line x1="160" y1="58" x2="176" y2="50"/>
+    <line x1="139" y1="34" x2="146" y2="18"/>
+  </g>
+  <!-- sprout leaves -->
+  <path d="M96 44 C72 40 58 58 60 80 C84 78 98 64 96 44 Z" fill="#5BA63B"/>
+  <path d="M104 44 C128 40 142 58 140 80 C116 78 102 64 104 44 Z" fill="#2E7D32"/>
+  <path d="M100 86 L100 52" stroke="#2E7D32" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <!-- the D monogram -->
+  <text x="62" y="142" font-family="Georgia,serif" font-weight="700" font-size="96" fill="#1f6b34">D</text>
+  <!-- wordmark -->
+  <text x="212" y="86" class="wm" font-size="64">Dream</text>
+  <text x="212" y="150" class="wm" font-size="64">Field</text>
+  <!-- agri solution bar -->
+  <line x1="214" y1="172" x2="250" y2="172" stroke="#E5811E" stroke-width="4"/>
+  <text x="262" y="180" class="sub" font-size="20">AGRI SOLUTION</text>
+  <line x1="556" y1="172" x2="592" y2="172" stroke="#E5811E" stroke-width="4"/>
+</svg>
