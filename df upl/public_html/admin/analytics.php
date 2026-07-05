@@ -64,14 +64,20 @@ foreach (q("SELECT category, COUNT(*) c FROM dealers GROUP BY category ORDER BY 
     $catSlices[] = ['label' => $r['category'], 'value' => (int) $r['c']];
 }
 
-// Network ageing
-$ageing = ['0–30' => 0.0, '31–60' => 0.0, '61–90' => 0.0, '90+' => 0.0];
-$today = new DateTimeImmutable('today');
-foreach (q("SELECT due_date,(total-amount_paid) bal FROM invoices WHERE status NOT IN('paid','cancelled') AND (total-amount_paid)>0")->fetchAll() as $r) {
-    $od = (int) $today->diff(new DateTimeImmutable($r['due_date']))->format('%r%a'); $od = $od < 0 ? -$od : 0;
-    $k = $od <= 30 ? '0–30' : ($od <= 60 ? '31–60' : ($od <= 90 ? '61–90' : '90+'));
-    $ageing[$k] += (float) $r['bal'];
-}
+// Network ageing (Optimized: aggregated in SQL to avoid fetching/looping thousands of rows)
+$ageRes = q("SELECT
+    SUM(CASE WHEN DATEDIFF(CURDATE(), due_date) <= 30 THEN total - amount_paid ELSE 0 END) AS b1,
+    SUM(CASE WHEN DATEDIFF(CURDATE(), due_date) BETWEEN 31 AND 60 THEN total - amount_paid ELSE 0 END) AS b2,
+    SUM(CASE WHEN DATEDIFF(CURDATE(), due_date) BETWEEN 61 AND 90 THEN total - amount_paid ELSE 0 END) AS b3,
+    SUM(CASE WHEN DATEDIFF(CURDATE(), due_date) > 90 THEN total - amount_paid ELSE 0 END) AS b4
+    FROM invoices WHERE status NOT IN('paid','cancelled') AND (total - amount_paid) > 0")->fetch();
+
+$ageing = [
+    '0–30'  => (float) ($ageRes['b1'] ?? 0),
+    '31–60' => (float) ($ageRes['b2'] ?? 0),
+    '61–90' => (float) ($ageRes['b3'] ?? 0),
+    '90+'   => (float) ($ageRes['b4'] ?? 0)
+];
 $ageSlices = [];
 $ageColors = ['0–30' => '#2f7d46', '31–60' => '#c98a2b', '61–90' => '#b8801f', '90+' => '#b03a2e'];
 foreach ($ageing as $k => $v) { $ageSlices[] = ['label' => $k . ' days', 'value' => round($v, 2), 'color' => $ageColors[$k]]; }
